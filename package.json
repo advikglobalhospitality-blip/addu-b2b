@@ -1,0 +1,13 @@
+{
+  "name": "addu-b2b",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Addu B2B Lead Marketplace",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
