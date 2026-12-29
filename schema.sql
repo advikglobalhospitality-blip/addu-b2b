@@ -1,49 +1,6 @@
-PRAGMA foreign_keys = ON;
-
-CREATE TABLE IF NOT EXISTS users (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username TEXT NOT NULL UNIQUE,
-  password_hash TEXT NOT NULL,
-  role TEXT NOT NULL CHECK(role IN ('admin','staff','seller')),
-  status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','suspended','blocked')),
-  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS leads (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  category TEXT NOT NULL,
-  city TEXT NOT NULL,
-  requirement TEXT NOT NULL,
-  customer_name TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  email TEXT,
-  budget TEXT,
-  status TEXT NOT NULL DEFAULT 'available',
-  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS lead_assignments (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  lead_id INTEGER NOT NULL REFERENCES leads(id),
-  seller_id INTEGER NOT NULL REFERENCES users(id),
-  assigned_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE(lead_id, seller_id)
-);
-
-CREATE TABLE IF NOT EXISTS payments (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  seller_id INTEGER NOT NULL REFERENCES users(id),
-  lead_id INTEGER NOT NULL REFERENCES leads(id),
-  amount_paise INTEGER NOT NULL,
-  utr TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','verified','rejected')),
-  submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  verified_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS unlocked_leads (
-  seller_id INTEGER NOT NULL REFERENCES users(id),
-  lead_id INTEGER NOT NULL REFERENCES leads(id),
-  unlocked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY(seller_id, lead_id)
-);
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN('admin','staff','seller')),status TEXT NOT NULL DEFAULT 'active' CHECK(status IN('active','suspended','blocked')),created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,category TEXT NOT NULL,city TEXT NOT NULL,description TEXT NOT NULL,customer_name TEXT NOT NULL,phone TEXT NOT NULL,email TEXT,price_paise INTEGER NOT NULL DEFAULT 0,status TEXT DEFAULT 'active',created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS assignments(id INTEGER PRIMARY KEY AUTOINCREMENT,lead_id INTEGER NOT NULL REFERENCES leads(id),seller_id INTEGER NOT NULL REFERENCES users(id),UNIQUE(lead_id,seller_id));
+CREATE TABLE IF NOT EXISTS payments(id INTEGER PRIMARY KEY AUTOINCREMENT,lead_id INTEGER NOT NULL REFERENCES leads(id),seller_id INTEGER NOT NULL REFERENCES users(id),utr TEXT NOT NULL,status TEXT DEFAULT 'pending' CHECK(status IN('pending','verified','rejected')),note TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,reviewed_at TEXT);
+CREATE TABLE IF NOT EXISTS unlocks(lead_id INTEGER NOT NULL REFERENCES leads(id),seller_id INTEGER NOT NULL REFERENCES users(id),payment_id INTEGER NOT NULL REFERENCES payments(id),created_at TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(lead_id,seller_id));

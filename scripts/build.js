@@ -1,0 +1,1 @@
+const fs=require('fs'),path=require('path');fs.mkdirSync('public',{recursive:true});for(const f of fs.readdirSync('site'))fs.copyFileSync(path.join('site',f),path.join('public',f));
