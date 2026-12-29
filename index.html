@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Addu B2B | Business Leads Marketplace</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">ADDU <span>B2B</span></div>
+    <nav><a href="#how">How it works</a><a href="#login">Seller Login</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">B2B LEAD MARKETPLACE</p>
+        <h1>Find business leads.<br><span>Grow your sales.</span></h1>
+        <p class="intro">A simple marketplace where sellers can access relevant business enquiries after admin assignment and payment approval.</p>
+        <a class="cta" href="#login">Seller Login</a>
+      </div>
+      <div class="hero-card">
+        <div class="pill">Marketplace preview</div>
+        <h3>Fresh business enquiries</h3>
+        <p>Industry · City · Requirement</p>
+        <div class="locked">Customer contact <b>🔒 Locked</b></div>
+        <small>Contact details unlock after payment verification.</small>
+      </div>
+    </section>
+    <section id="how" class="steps">
+      <h2>How it works</h2>
+      <div class="cards">
+        <article><b>01</b><h3>Admin adds leads</h3><p>Leads are added and assigned to selected sellers.</p></article>
+        <article><b>02</b><h3>Seller submits payment</h3><p>Seller sends payment and submits the UTR for review.</p></article>
+        <article><b>03</b><h3>Contact gets unlocked</h3><p>After admin verifies payment, the assigned seller can view contact details.</p></article>
+      </div>
+    </section>
+    <section id="login" class="login">
+      <h2>Seller Login</h2>
+      <p>Login interface is included as a frontend starter. Authentication API needs configuration and testing before live use.</p>
+      <form id="loginForm">
+        <input name="username" placeholder="Seller Login ID" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p id="message" class="message"></p>
+    </section>
+  </main>
+  <footer>© 2026 Addu B2B Marketplace</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

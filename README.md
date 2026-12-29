@@ -1,16 +1,6 @@
-# Addu B2B Lead Marketplace
+# Pages Functions API starter
 
-IndiaMART style B2B lead marketplace.
+- `GET /api/health` checks that the API is deployed.
+- `GET /api/leads` returns lead summaries without customer contact details.
 
-## Features
-- Admin, Staff and Seller dashboards
-- Lead assignment by Admin
-- Seller login
-- UPI payment verification
-- Lead unlocking after payment approval
-- Seller account activation and suspension
-
-## Technology
-- Cloudflare Pages
-- Cloudflare Workers
-- Cloudflare D1 Database
+This starter intentionally does not expose login, admin mutation, payment verification, or contact-unlock endpoints yet. Those require secure authentication and role checks. Do not put customer data or real payment workflows live until these are implemented and tested.
